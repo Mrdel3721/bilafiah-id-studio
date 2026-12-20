@@ -212,7 +212,7 @@ export function GlassModal({ isOpen, onClose, title, description, children, size
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div
         className="absolute inset-0 bg-navy-deep/45 transition-opacity"
         onClick={onClose}
@@ -220,12 +220,12 @@ export function GlassModal({ isOpen, onClose, title, description, children, size
       />
       <div
         className={cn(
-          'relative w-full liquid-glass-strong overflow-hidden',
+          'relative flex max-h-[90dvh] w-full flex-col overflow-hidden liquid-glass-strong rounded-t-[28px] sm:rounded-[28px]',
           'animate-in fade-in zoom-in-95 duration-200',
           sizes[size]
         )}
       >
-        <div className="flex items-start justify-between p-5 border-b border-white/20">
+        <div className="flex shrink-0 items-start justify-between border-b border-white/20 p-5">
           <div>
             <h2 id="modal-title" className="text-xl font-bold text-navy-deep">
               {title}
@@ -244,7 +244,7 @@ export function GlassModal({ isOpen, onClose, title, description, children, size
             </button>
           )}
         </div>
-        <div className="p-5">{children}</div>
+        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
       </div>
     </div>
   );

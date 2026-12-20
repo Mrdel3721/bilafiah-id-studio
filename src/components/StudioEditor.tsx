@@ -1117,9 +1117,21 @@ export function StudioEditor({ sessionEmail: _sessionEmail, onSignOut }: StudioE
                   type="file"
                   accept="image/png,image/svg+xml,.png,.svg"
                   onChange={handleIdentityLogoSelect}
-                  className="block w-full text-sm text-navy-deep file:mr-3 file:rounded-xl file:border-0 file:bg-navy-deep file:px-3 file:py-2 file:font-semibold file:text-white hover:file:bg-navy-elegant"
+                  className="sr-only"
                 />
-                <p className="mt-1 text-xs text-navy-slate">Maksimal 2MB. Transparansi PNG/SVG dipertahankan.</p>
+                <div className="flex items-center gap-2.5">
+                  <label
+                    htmlFor="travel-logo"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-[#0B192C] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0B192C]/90"
+                  >
+                    <Upload className="h-3.5 w-3.5" />
+                    Pilih File Logo
+                  </label>
+                  <span className="max-w-[140px] truncate text-xs text-navy-slate">
+                    {identityDraft.logoDataUrl ? 'Logo terpilih' : 'Belum ada file'}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-navy-slate">Maksimal 2MB. Transparansi PNG/SVG dipertahankan.</p>
               </div>
             </div>
             {identityDraft.logoDataUrl && (

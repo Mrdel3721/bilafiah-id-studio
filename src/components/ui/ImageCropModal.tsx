@@ -176,16 +176,16 @@ export function ImageCropModal({ isOpen, onClose, onConfirm, src, aspectRatio, t
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="crop-title">
       <div className="absolute inset-0 bg-navy-deep/55" onClick={() => !isConfirming && onClose()} aria-hidden="true" />
-      <GlassCard strong className="w-full max-w-md p-0 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between p-4 border-b border-white/20">
+      <GlassCard strong className="flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] p-0 animate-in fade-in zoom-in-95 duration-200 sm:rounded-[28px]">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/20 p-4">
           <h2 id="crop-title" className="text-lg font-bold text-navy-deep">{title}</h2>
           <button onClick={onClose} disabled={isConfirming} className="p-1.5 rounded-xl text-navy-slate/50 hover:text-navy-deep hover:bg-white/50 transition-colors disabled:opacity-50" aria-label="Tutup">
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
           </button>
         </div>
-        <div className="p-4 space-y-4">
+        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
           <div
             className="relative"
             style={{ width: containerSize, height: containerSize, margin: '0 auto' }}
@@ -263,12 +263,12 @@ export function ImageCropModal({ isOpen, onClose, onConfirm, src, aspectRatio, t
             />
           </label>
           {confirmError && <p role="alert" className="w-full rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{confirmError}</p>}
-          <div className="flex gap-3 pt-2">
-            <GlassButton variant="ghost" className="flex-1" onClick={onClose} disabled={isConfirming}>Batal</GlassButton>
-            <GlassButton variant="primary" className="flex-1" onClick={handleConfirm} loading={isConfirming}>
-              {isConfirming ? (confirmStatus || 'Menyimpan foto...') : 'Gunakan Foto Ini'}
-            </GlassButton>
-          </div>
+        </div>
+        <div className="flex shrink-0 gap-3 border-t border-navy-deep/10 bg-white/95 px-5 py-4">
+          <GlassButton variant="ghost" className="flex-1" onClick={onClose} disabled={isConfirming}>Batal</GlassButton>
+          <GlassButton variant="primary" className="flex-1" onClick={handleConfirm} loading={isConfirming}>
+            {isConfirming ? (confirmStatus || 'Menyimpan foto...') : 'Gunakan Foto Ini'}
+          </GlassButton>
         </div>
       </GlassCard>
     </div>
