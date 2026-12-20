@@ -47,7 +47,7 @@ export function ImageCropModal({ isOpen, onClose, onConfirm, src, aspectRatio, t
     const handleWheel = (event: WheelEvent) => {
       event.preventDefault();
       const delta = event.deltaY > 0 ? -0.02 : 0.02;
-      setScale((previous) => Math.min(Math.max(previous + delta, 0.5), 5));
+      setScale((previous) => Math.min(Math.max(previous + delta, 0.2), 2));
     };
 
     preview.addEventListener('wheel', handleWheel, { passive: false });
@@ -86,6 +86,22 @@ export function ImageCropModal({ isOpen, onClose, onConfirm, src, aspectRatio, t
   function handleMouseUp() {
     setIsDragging(false);
     setDragStart(null);
+  }
+
+  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (!touch || e.touches.length !== 1) return;
+    setIsDragging(true);
+    setDragStart({ x: touch.clientX, y: touch.clientY });
+  }
+
+  function handleTouchMove(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (!touch || !isDragging || !dragStart || e.touches.length !== 1) return;
+    const dx = (touch.clientX - dragStart.x) / scale;
+    const dy = (touch.clientY - dragStart.y) / scale;
+    setPosition((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
+    setDragStart({ x: touch.clientX, y: touch.clientY });
   }
 
   async function handleConfirm() {
@@ -187,12 +203,14 @@ export function ImageCropModal({ isOpen, onClose, onConfirm, src, aspectRatio, t
         </div>
         <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
           <div
-            className="relative"
-            style={{ width: containerSize, height: containerSize, margin: '0 auto' }}
+            className="relative mx-auto h-[240px] w-[240px] touch-none select-none sm:h-[320px] sm:w-[320px]"
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMoveWrapper}
             onMouseUp={handleMouseUpWrapper}
             onMouseLeave={handleMouseUpWrapper}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleMouseUpWrapper}
             ref={previewRef}
           >
             {/* Preview area */}
@@ -231,18 +249,30 @@ export function ImageCropModal({ isOpen, onClose, onConfirm, src, aspectRatio, t
             />
           </div>
           <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-2.5">
             <button
-              onClick={() => setScale((s) => Math.max(s - 0.1, 0.5))}
-              className="p-2 rounded-xl bg-white/70 hover:bg-white/90 text-navy-deep transition-colors"
+              type="button"
+              onClick={() => setScale((s) => Math.max(s - 0.1, 0.2))}
+              className="rounded-xl bg-white/70 p-2 text-navy-deep transition-colors hover:bg-white/90"
               aria-label="Zoom out"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 12H6" /></svg>
             </button>
-            <span className="text-sm font-medium text-navy-slate w-16 text-center">{Math.round(scale * 100)}%</span>
+            <input
+              type="range"
+              min={0.2}
+              max={2}
+              step={0.02}
+              value={Math.min(Math.max(scale, 0.2), 2)}
+              onChange={(e) => setScale(Number(e.target.value))}
+              className="h-2 flex-1 cursor-pointer accent-[#0B192C]"
+              aria-label="Zoom slider"
+            />
+            <span className="w-12 text-center text-xs font-semibold text-navy-slate">{Math.round(scale * 100)}%</span>
             <button
-              onClick={() => setScale((s) => Math.min(s + 0.1, 5))}
-              className="p-2 rounded-xl bg-white/70 hover:bg-white/90 text-navy-deep transition-colors"
+              type="button"
+              onClick={() => setScale((s) => Math.min(s + 0.1, 2))}
+              className="rounded-xl bg-white/70 p-2 text-navy-deep transition-colors hover:bg-white/90"
               aria-label="Zoom in"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 6v12M6 12h12" /></svg>
