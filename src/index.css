@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+    background-color: #F5F7FA;
+    color: #0B192C;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse at 12% 8%, rgba(11, 25, 44, 0.08), transparent 34rem),
+      radial-gradient(ellipse at 90% 18%, rgba(56, 189, 248, 0.12), transparent 32rem),
+      radial-gradient(ellipse at 52% 96%, rgba(200, 178, 136, 0.10), transparent 38rem);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+}
+
+@layer utilities {
+  .liquid-glass {
+    @apply bg-white/75 backdrop-blur-xl border border-white/90 ring-1 ring-slate-900/5 rounded-[28px] shadow-[0_20px_50px_rgba(11,25,44,0.07)];
+  }
+
+  .liquid-glass-strong {
+    @apply bg-white/75 backdrop-blur-xl border border-white/90 ring-1 ring-slate-900/5 rounded-[28px] shadow-[0_20px_50px_rgba(11,25,44,0.07)];
+  }
+
+  .liquid-pill {
+    @apply bg-white/70 backdrop-blur-xl border border-white/90 ring-1 ring-slate-900/5 shadow-[0_8px_24px_rgba(11,25,44,0.08)];
+  }
+
+  .app-ambient {
+    background-color: transparent;
+  }
+
+  .apple-input {
+    @apply w-full rounded-2xl border border-transparent bg-slate-900/[0.04] px-4 py-3 text-navy-deep placeholder:text-navy-slate/60 transition-all;
+    @apply focus:border-navy-deep/30 focus:bg-white focus:outline-none focus:ring-4 focus:ring-navy-deep/10;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .perspective-1400 {
+    perspective: 1400px;
+  }
+
+  .safe-top-pad {
+    padding-top: max(12px, var(--safe-top));
+  }
+
+  .safe-bottom-pad {
+    padding-bottom: max(16px, var(--safe-bottom));
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 25, 44, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 25, 44, 0.28);
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Bilafiah ID Studio",
+  "short_name": "Bilafiah ID",
+  "description": "Studio Desain & Cetak ID Card Karyawan Bilafiah Travel (Haji & Umroh)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#F5F7FA",
+  "icons": [
+    {
+      "src": "/logo-bilafiah.png",
+      "sizes": "3281x1875",
+      "type": "image/png"
+    }
+  ]
+}
